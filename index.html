@@ -14,7 +14,7 @@ login.hidden=!!u; login.disabled=false; logout.hidden=!u;
 }
 sb.auth.onAuthStateChange((_event,session)=>render(session));
 const {data,error}=await sb.auth.getSession(); if(error) throw error; render(data.session);
-login.onclick=async()=>{login.disabled=true;try{const {error}=await sb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:'https://staryagd1312.github.io/Agent/'}});if(error)throw error;}catch(e){status.textContent=e.message;login.disabled=false;}};
+login.onclick=async()=>{login.disabled=true;try{const {error}=await sb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:'https://staryagd1312.github.io/007/'}});if(error)throw error;}catch(e){status.textContent=e.message;login.disabled=false;}};
 logout.onclick=async()=>{const {error}=await sb.auth.signOut();if(error)status.textContent=error.message;};
 }catch(e){status.textContent='Błąd logowania: '+e.message;}
 })();
